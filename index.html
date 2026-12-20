@@ -24,6 +24,7 @@
       <a href="#doctors">Doctors</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a href="admin.html">Admin</a>
     </nav>
     <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -128,7 +129,10 @@
       <form class="booking-form" id="bookingForm">
         <label><span>Full name</span><input type="text" name="name" placeholder="Your name" required></label>
         <label><span>Phone number</span><input type="tel" name="phone" placeholder="+1 (555) 000-0000" required></label>
+        <label><span>Email address</span><input type="email" name="email" placeholder="you@example.com" required></label>
         <label><span>Speciality</span><select name="speciality" required><option value="">Choose a speciality</option><option>Cardiology</option><option>Neurology</option><option>Orthopaedics</option><option>Women's Health</option></select></label>
+        <label><span>Preferred date</span><input type="date" name="date" required></label>
+        <label><span>Preferred time</span><select name="time" required><option value="">Choose a time</option><option>09:00 AM</option><option>10:30 AM</option><option>12:00 PM</option><option>02:00 PM</option><option>04:30 PM</option></select></label>
         <button class="button button-primary" type="submit">Request appointment <span>→</span></button>
       </form>
     </section>

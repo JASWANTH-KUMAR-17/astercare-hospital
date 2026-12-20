@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AsterCare Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="brand">
+        <span class="brand-mark"><span></span><span></span></span>
+        <span>AsterCare</span>
+      </div>
+      <h1>Admin access</h1>
+      <p>Sign in to manage appointments and hospital records.</p>
+      <label>Username<input type="text" id="username" value="admin" autocomplete="username" required></label>
+      <label>Password<input type="password" id="password" value="admin123" autocomplete="current-password" required></label>
+      <p class="login-error" id="loginError"></p>
+      <button type="submit">Sign in</button>
+      <small>Demo credentials: <strong>admin / admin123</strong></small>
+    </form>
+  </div>
+
+  <div class="dashboard" id="dashboard" hidden>
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="index.html">
+        <span class="brand-mark"><span></span><span></span></span>
+        <span>AsterCare</span>
+      </a>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="appointments"><span>▦</span> Appointments</button>
+        <button class="nav-item" data-view="patients"><span>♙</span> Patients</button>
+        <button class="nav-item" data-view="doctors"><span>✚</span> Doctors</button>
+        <button class="nav-item" data-view="services"><span>♡</span> Services</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <button class="logout" id="logout">← Sign out</button>
+    </aside>
+
+    <main class="main">
+      <header class="dashboard-header">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div>
+          <span class="greeting">AsterCare management</span>
+          <h1 id="viewTitle">Overview</h1>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="refreshData" title="Refresh data">↻</button>
+          <div class="admin-user"><span>AD</span><div><strong>Administrator</strong><small>Super admin</small></div></div>
+        </div>
+      </header>
+
+      <section class="view active" id="overviewView">
+        <div class="stats-grid">
+          <article><div class="stat-icon teal">▦</div><div><span>Appointments</span><strong id="appointmentCount">0</strong><small id="pendingCount">0 pending</small></div></article>
+          <article><div class="stat-icon blue">♙</div><div><span>Patients</span><strong id="patientCount">0</strong><small>Registered patients</small></div></article>
+          <article><div class="stat-icon purple">✚</div><div><span>Doctors</span><strong id="doctorCount">3</strong><small>Active specialists</small></div></article>
+          <article><div class="stat-icon orange">♡</div><div><span>Services</span><strong id="serviceCount">4</strong><small>Available specialities</small></div></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel appointments-panel">
+            <div class="panel-heading"><div><h2>Recent appointments</h2><p>Latest patient requests</p></div><button class="link-button" data-open-view="appointments">View all</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Speciality</th><th>Date</th><th>Status</th></tr></thead><tbody id="recentAppointments"></tbody></table></div>
+          </article>
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Today</h2><p id="todayDate"></p></div></div>
+            <div class="activity-list" id="activityList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="appointmentsView">
+        <div class="panel">
+          <div class="panel-heading">
+            <div><h2>Appointment management</h2><p>Review and update patient requests</p></div>
+            <button class="primary-button" id="addAppointment">+ New appointment</button>
+          </div>
+          <div class="toolbar"><input type="search" id="appointmentSearch" placeholder="Search patient or speciality"><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Patient</th><th>Speciality</th><th>Date & time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="appointmentsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="patientsView">
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Patient directory</h2><p>All registered patients</p></div><button class="primary-button" id="addPatient">+ Add patient</button></div>
+          <div class="toolbar"><input type="search" id="patientSearch" placeholder="Search name, email or phone"></div>
+          <div class="table-wrap"><table><thead><tr><th>Patient ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody id="patientsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="doctorsView">
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Doctors</h2><p>Manage clinical staff</p></div><button class="primary-button" id="addDoctor">+ Add doctor</button></div>
+          <div class="doctor-admin-grid" id="doctorAdminGrid"></div>
+        </div>
+      </section>
+
+      <section class="view" id="servicesView">
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Medical services</h2><p>Manage hospital specialities</p></div><button class="primary-button" id="addService">+ Add service</button></div>
+          <div class="service-admin-grid" id="serviceAdminGrid"></div>
+        </div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="panel settings-panel">
+          <div class="panel-heading"><div><h2>Admin settings</h2><p>Change dashboard credentials and demo data</p></div></div>
+          <form id="settingsForm">
+            <label>Admin username<input id="adminUsername" required></label>
+            <label>New password<input id="adminPassword" type="password" minlength="6" placeholder="Enter a new password"></label>
+            <button class="primary-button" type="submit">Save settings</button>
+          </form>
+          <hr>
+          <button class="danger-button" id="clearData">Clear all hospital records</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="recordDialog">
+    <form method="dialog" id="recordForm">
+      <div class="dialog-heading"><h2 id="dialogTitle">Add record</h2><button value="cancel" class="dialog-close" aria-label="Close">×</button></div>
+      <div id="dialogFields"></div>
+      <div class="dialog-actions"><button value="cancel" class="secondary-button">Cancel</button><button id="dialogSubmit" value="default" class="primary-button">Save</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="adminToast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
